@@ -1,0 +1,74 @@
+CONFIGURACAO DO AMBIENTE PYTHON
+
+Dependencias
+O arquivo requirements.txt instala os pacotes externos usados pelo projeto:
+- nltk: tokenizacao e stemming de palavras.
+- numpy: manipulacao dos dados de treinamento.
+
+json e pickle tambem sao usados, mas ja fazem parte da biblioteca padrao do Python e nao precisam ser instalados.
+
+Antes de comecar
+1. Instale o Python 3.10 ou mais recente.
+2. Abra um terminal na pasta do projeto, onde estao train_bot2.py e intents.json.
+3. Crie e ative um ambiente virtual seguindo as instrucoes do seu sistema.
+4. Instale as dependencias com o comando indicado abaixo.
+
+WINDOWS (PowerShell)
+1. Instale o Python pelo site python.org. Durante a instalacao, marque a opcao para adicionar Python ao PATH.
+2. Abra o PowerShell na pasta do projeto e confira a instalacao:
+   py --version
+3. Crie o ambiente virtual:
+   py -m venv .venv
+4. Ative-o:
+   .\.venv\Scripts\Activate.ps1
+   Se o comando py nao existir, tente python no lugar de py.
+   Se o PowerShell bloquear a ativacao, abra o Prompt de Comando e use:
+   .venv\Scripts\activate.bat
+5. Instale os pacotes:
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+6. Execute o script:
+   python train_bot2.py
+
+LINUX (Ubuntu/Debian)
+1. Instale Python, pip e o suporte a ambientes virtuais:
+   sudo apt update
+   sudo apt install python3 python3-pip python3-venv
+2. Abra um terminal na pasta do projeto e crie o ambiente virtual:
+   python3 -m venv .venv
+3. Ative-o:
+   source .venv/bin/activate
+4. Instale os pacotes:
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+5. Execute o script:
+   python train_bot2.py
+
+Em outras distribuicoes Linux, instale Python 3, pip e o pacote de suporte a venv usando o gerenciador de pacotes da distribuicao; depois siga os passos 2 a 5.
+
+macOS (VS Code)
+1. Instale o Python 3.10 ou mais recente e a extensao Python da Microsoft no VS Code.
+2. Abra a pasta do projeto no VS Code.
+3. Crie o ambiente virtual pelo VS Code: pressione Cmd+Shift+P, escolha "Python: Create Environment", selecione "Venv" e escolha um interpretador Python instalado. Se o VS Code perguntar qual arquivo de dependencias usar, selecione requirements.txt. O ambiente sera criado na pasta .venv.
+4. Selecione o ambiente .venv como interpretador do projeto quando solicitado. Tambem e possivel abrir o terminal integrado e criar/ativar o ambiente manualmente:
+   python3 -m venv .venv
+   source .venv/bin/activate
+5. No terminal integrado, instale as dependencias e execute o script:
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   python train_bot2.py
+
+iOS (iPhone/iPad)
+iOS nao oferece um terminal Python com venv e pip integrado como Windows e Linux. Aplicativos de Python para iOS podem ter limitacoes para instalar numpy, nltk ou baixar os dados do NLTK; por isso, a execucao local nao e garantida.
+
+Opcao recomendada: use o navegador do iPhone/iPad para acessar um ambiente Python hospedado na nuvem que aceite arquivos e pacotes pip. Envie os arquivos do projeto, abra um terminal na pasta deles e execute:
+   python -m pip install -r requirements.txt
+   python train_bot2.py
+
+Se tentar usar um aplicativo Python instalado no iOS, confirme que ele suporta os pacotes numpy e nltk e o download de dados do NLTK antes de usar este projeto.
+
+Observacoes
+- Execute os comandos na pasta do projeto: o script procura intents.json usando o caminho relativo.
+- Na primeira execucao, o NLTK baixa os dados punkt e punkt_tab automaticamente. E necessaria uma conexao com a internet.
+- O train_bot2.py gera words.pkl e classes.pkl na pasta atual.
+- Para sair do ambiente virtual no Windows, Linux ou macOS, execute: deactivate
